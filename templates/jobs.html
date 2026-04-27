@@ -1,0 +1,25 @@
+<form method="POST" action="/create_job">
+
+    <label>Job Title</label>
+    <input class="form-control mb-2" name="title" required>
+
+    <label>Job Description</label>
+    <textarea class="form-control mb-2" name="description" required></textarea>
+
+    <label>Required Skills</label>
+    <input class="form-control mb-2" name="skills" required>
+
+    <button class="btn btn-primary">Create Job</button>
+</form>
+
+<hr>
+
+<h3>All Jobs</h3>
+
+{% for job in jobs %}
+    <div>
+        <h5>{{ job.title }}</h5>
+        <p>{{ job.description }}</p>
+        <p>{{ job.skills }}</p>
+    </div>
+{% endfor %}
